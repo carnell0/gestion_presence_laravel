@@ -49,6 +49,8 @@ npm run dev
 6) Démarrer l'application
 ```
 php artisan serve
+Vous pouvez aussi juste faire : composer run dev
+Cette commande fait npm run dev + php artisan serve
 ```
 
 ## Comptes de test
