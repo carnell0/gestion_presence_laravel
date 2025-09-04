@@ -48,11 +48,16 @@
                                 <label for="password" class="form-label">
                                     <i class="fas fa-lock me-1"></i>Mot de passe
                                 </label>
-                                <input type="password" class="form-control @error('password') is-invalid @enderror"
-                                       id="password" name="password" required>
-                                @error('password')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
+                                <div class="input-group">
+                                    <input type="password" class="form-control @error('password') is-invalid @enderror"
+                                           id="password" name="password" required>
+                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                        <i class="far fa-eye" id="togglePasswordIcon"></i>
+                                    </button>
+                                    @error('password')
+                                        <div class="invalid-feedback d-block">{{ $message }}</div>
+                                    @enderror
+                                </div>
                             </div>
 
                             <div class="d-grid">
@@ -75,5 +80,18 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const toggleBtn = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        const icon = document.getElementById('togglePasswordIcon');
+        if (toggleBtn && passwordInput && icon) {
+            toggleBtn.addEventListener('click', () => {
+                const isPwd = passwordInput.getAttribute('type') === 'password';
+                passwordInput.setAttribute('type', isPwd ? 'text' : 'password');
+                icon.classList.toggle('fa-eye');
+                icon.classList.toggle('fa-eye-slash');
+            });
+        }
+    </script>
 </body>
 </html>
